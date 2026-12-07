@@ -6690,9 +6690,12 @@ function routingPage(part) {
   // 导致省钱了，就会有一个金钱飘出来): its cost against the same calls on the
   // group's priciest member (r.alone, the gateway's routeAlone). Nothing
   // for a route that saved nothing, or isn't priced whole.
+  // Savings put away (Settings › General, the page's own toggle) put the coin
+  // away with them: it is the same number the boxes and the group line carry,
+  // so a page that hides what routing saved must not float it up instead.
   function coin(r, A) {
     const saved = r.priced && r.alone > 0 ? r.alone - (r.cost || 0) : 0;
-    if (!(saved >= 1e-4) || !A || !shown()) return null;
+    if (!(saved >= 1e-4) || !A || !shown() || savingsAway()) return null;
     const at = tip(A.wire, false)();
     if (!at) return null;
     const g = document.createElementNS(NS, "g");
